@@ -4,12 +4,15 @@ Data packages for the Lovlæser app (Android). The app downloads a package from 
 
 ## Contents
 
-Each release `datapakke-YYYYMMDD` has two files:
+Each release `datapakke-VERSION` (format 2, from `datapakke-20261211b`) has three files:
 
-- `lovlaeser-YYYYMMDD.sqlite.gz`: one gzipped SQLite database.
-- `manifest.json`: version, file name, bytes, sha256, unpacked size and the search index fingerprint. The app checks the sha256 before it uses the package.
+- `lovlaeser-VERSION.sqlite.gz`: the core. Text, amendments, tables of contents and word search. About 94 MB, 382 MB unpacked.
+- `lovlaeser-VERSION-henvisninger.sqlite.gz`: optional references in and out of each provision. About 51 MB, 452 MB unpacked. It only fits the core of the same build (`kerne` fingerprint).
+- `manifest.json`: format, version, the core's fingerprint, and per file its name, bytes, sha256 and unpacked size. The app checks the sha256 before it uses a file.
 
-The package covers the documents in force in Retsinformation, the Danish legal information system. The text is reproduced verbatim (in Danish) and can be looked up section by section where the source can be read. For documents that cannot be looked up, the reason is stored. The package also holds references, tables of contents and word search (FTS5) on Danish stems. Amending acts are not merged into the text. They are shown verbatim under the section they amend.
+`datapakke-20261211` is format 1 (one file, 963 MB unpacked) and is kept for reference. The app reads format 2.
+
+The package covers the documents in force in Retsinformation, the Danish legal information system. The text is reproduced verbatim (in Danish) and can be looked up section by section where the source can be read. For documents that cannot be looked up, the reason is stored. The core also holds tables of contents and word search (FTS5) on Danish stems; references are in the optional file. Amending acts are not merged into the text. They are shown verbatim under the section they amend.
 
 ## Source
 
